@@ -1,0 +1,152 @@
+@startuml
+
+!theme plain
+top to bottom direction
+skinparam linetype ortho
+
+class Application {
+  - Application(): 
+  + main(String[]): void
+}
+class ApplicationTest {
+  + ApplicationTest(): 
+  + setUpStreams(): void
+  + restoreStreams(): void
+}
+class Board {
+  - Board(): 
+  + generateBoard(int): Space[]
+}
+class BoardTest {
+  + BoardTest(): 
+  ~ boardContainsStation(): void
+  ~ boardContainsTaxOffice(): void
+  ~ boardHasCorrectNumberOfSpaces(): void
+  ~ boardContainsProperty(): void
+}
+class Dice {
+  + Dice(Integer): 
+  + roll(): Integer
+}
+class DiceChecks {
+  + DiceChecks(): 
+  + diceRollsEveryValueAtLeastOnce(Integer): void
+  ~ rollOnce(): void
+  + diceNeverExceedsNumberOfFacesOrGoesBelowOne(Integer): void
+  + diceRollsEveryValueRoughlyEqually(Integer): void
+}
+class Game {
+  + Game(Space[], int, int): 
+  - players: Player[]
+  - currentPlayer: int
+  - numRounds: int
+  - board: Space[]
+  + playRound(): void
+   currentPlayer: int
+   board: Space[]
+   numRounds: int
+   players: Player[]
+}
+class GameTest {
+  + GameTest(): 
+  ~ testGetBoard(): void
+  ~ testGetNumRounds(): void
+  ~ setUp(): void
+  ~ testGetCurrentPlayer(): void
+  ~ testPlayRoundPlayerWinsByDefault(): void
+  ~ gameInitializesCorrectly(): void
+}
+class Player {
+  + Player(String): 
+  - properties: List<Property>
+  - name: String
+  - money: int
+  - position: int
+  + validIntegerInput(String, int, int): int
+  + pay(int): void
+  + propertiesValue(): int
+  + addProperty(Property): void
+  + validStringInput(String, String[]): String
+  + receive(int): void
+  + removeLowestValueProperty(): void
+   name: String
+   position: int
+   money: int
+   properties: List<Property>
+   bankrupt: boolean
+}
+class PlayerTest {
+  + PlayerTest(): 
+  ~ getMoneyReturnsCorrectAmount(): void
+  ~ setPositionSetsCorrectPosition(): void
+  ~ getPositionReturnsCorrectPosition(): void
+  ~ setUp(): void
+  ~ payHandlesInsufficientFunds(): void
+  ~ isBankruptReturnsCorrectValue(): void
+  ~ getNameReturnsCorrectName(): void
+  ~ propertiesValueReturnsCorrectValue(): void
+  ~ payDeductsCorrectAmount(): void
+  ~ addPropertyAddsProperty(): void
+  ~ receiveAddsCorrectAmount(): void
+}
+class Property {
+  + Property(String, int, int): 
+  - owner: Player
+  - purchasePrice: int
+  + unown(): void
+  + payRent(Player): void
+  + purchaseProperty(Player): void
+  + action(Player, int, int): void
+   purchasePrice: int
+   owner: Player
+}
+class Road {
+  + Road(String): 
+  + action(Player, int, int): void
+}
+class Space {
+  + Space(String): 
+  - name: String
+  + action(Player, int, int): void
+   name: String
+}
+class SpaceTest {
+  + SpaceTest(): 
+  ~ taxOfficeDeductsMoney(): void
+  ~ setUp(): void
+  ~ testUnown(): void
+  + testPurchaseProperty_PlayerHasEnoughMoney(): void
+  + testPurchaseProperty_PlayerDoesNotHaveEnoughMoney(): void
+  ~ stationDeductsMoney(): void
+  + testConstructorWithInvalidParameters(): void
+  ~ roadDoesNotChangePlayerMoney(): void
+  ~ testConstructor(): void
+  ~ testLowestValuePropertyRemoval(): void
+  + testGetPurchasePrice(): void
+}
+class Station {
+  + Station(String, int): 
+  + action(Player, int, int): void
+}
+class TaxOffice {
+  + TaxOffice(String): 
+  + action(Player, int, int): void
+}
+
+Game            "1" *-[#595959,plain]-> "dice\n1" Dice            
+Game            "1" *-[#595959,plain]-> "players\n*" Player          
+Game            "1" *-[#595959,plain]-> "board\n*" Space           
+GameTest        "1" *-[#595959,plain]-> "dice\n1" Dice            
+GameTest        "1" *-[#595959,plain]-> "game\n1" Game            
+GameTest        "1" *-[#595959,plain]-> "player1\n1" Player          
+GameTest        "1" *-[#595959,plain]-> "board\n*" Space           
+Player          "1" *-[#595959,plain]-> "properties\n*" Property        
+PlayerTest      "1" *-[#595959,plain]-> "player\n1" Player          
+Property        "1" *-[#595959,plain]-> "owner\n1" Player          
+Property         -[#000082,plain]-^  Space           
+Road             -[#000082,plain]-^  Space           
+SpaceTest       "1" *-[#595959,plain]-> "player\n1" Player          
+SpaceTest       "1" *-[#595959,plain]-> "property\n1" Property        
+Station          -[#000082,plain]-^  Space           
+TaxOffice        -[#000082,plain]-^  Space           
+@enduml
